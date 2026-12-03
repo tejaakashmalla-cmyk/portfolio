@@ -423,6 +423,119 @@ section{padding:108px 0}
 .bar i{display:block;height:100%;width:var(--w);border-radius:inherit;background:linear-gradient(90deg,var(--cyan),var(--violet))}
 .learning-note{color:#8594a8;font-size:13px;margin:0}
 
+/* VENTURES */
+#ventures{
+  position:relative;
+}
+
+.ventures-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+}
+
+.venture-card{
+  position:relative;
+  padding:28px;
+  min-height:300px;
+  border:1px solid var(--line);
+  background:linear-gradient(145deg,rgba(121,255,154,.045),rgba(103,232,249,.018) 45%,rgba(167,139,250,.025));
+  overflow:hidden;
+  transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease;
+}
+
+.venture-card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle at 100% 0%,rgba(121,255,154,.10),transparent 42%);
+  pointer-events:none;
+}
+
+.venture-card::after{
+  content:"";
+  position:absolute;
+  width:140px;
+  height:1px;
+  top:0;
+  left:28px;
+  background:var(--green);
+  box-shadow:0 0 18px rgba(121,255,154,.65);
+}
+
+.venture-card:hover{
+  transform:translateY(-6px);
+  border-color:var(--line-bright);
+  box-shadow:0 18px 45px rgba(0,0,0,.28),0 0 35px rgba(121,255,154,.055);
+}
+
+.venture-top{
+  position:relative;
+  z-index:1;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:34px;
+}
+
+.venture-number{
+  font:600 11px var(--mono);
+  color:var(--green);
+  letter-spacing:.12em;
+}
+
+.venture-role{
+  font:600 10px var(--mono);
+  color:#6f8399;
+  letter-spacing:.16em;
+}
+
+.venture-card h3{
+  position:relative;
+  z-index:1;
+  margin:0 0 7px;
+  font:700 clamp(25px,3vw,38px) var(--display);
+  letter-spacing:-.04em;
+}
+
+.venture-type{
+  position:relative;
+  z-index:1;
+  margin:0 0 18px;
+  color:var(--cyan);
+  font:600 11px var(--mono);
+  letter-spacing:.06em;
+  text-transform:uppercase;
+}
+
+.venture-copy{
+  position:relative;
+  z-index:1;
+  max-width:58ch;
+  margin:0;
+  color:#8798ab;
+  font-size:13px;
+  line-height:1.8;
+}
+
+.venture-tags{
+  position:relative;
+  z-index:1;
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:25px;
+}
+
+.venture-tags span{
+  padding:6px 9px;
+  border:1px solid var(--line);
+  color:#91a2b5;
+  background:rgba(255,255,255,.015);
+  font:600 9px var(--mono);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
 /* ABOUT */
 .about-layout{display:grid;grid-template-columns:.75fr 1.25fr;gap:50px;align-items:start}
 .about-big{
@@ -1506,6 +1619,55 @@ footer{padding:38px 0 75px;color:#60738a;font:500 10px var(--mono)}
   </div>
 </section>
 
+<section id="ventures">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <div class="kicker eyebrow">05 / VENTURES</div>
+        <h2 class="section-title">Building beyond <span class="dim">code.</span></h2>
+      </div>
+    </div>
+
+    <div class="ventures-grid">
+      <article class="venture-card reveal">
+        <div class="venture-top">
+          <span class="venture-number">01</span>
+          <span class="venture-role">FOUNDER</span>
+        </div>
+        <h3>BTECH 360</h3>
+        <p class="venture-type">Educational Platform</p>
+        <p class="venture-copy">
+          Building an education-focused platform designed to help students learn,
+          practice and prepare for their technical journey through practical resources,
+          assessments and career-focused learning experiences.
+        </p>
+        <div class="venture-tags">
+          <span>EdTech</span>
+          <span>Learning</span>
+          <span>Students</span>
+        </div>
+      </article>
+
+      <article class="venture-card reveal">
+        <div class="venture-top">
+          <span class="venture-number">02</span>
+          <span class="venture-role">FOUNDER</span>
+        </div>
+        <h3>SK BUILDS</h3>
+        <p class="venture-type">Web Development & Digital Solutions</p>
+        <p class="venture-copy">
+          A digital venture focused on creating modern, high-performance websites
+          and practical web solutions for businesses, brands, startups and individuals.
+        </p>
+        <div class="venture-tags">
+          <span>Websites</span>
+          <span>Development</span>
+          <span>Digital</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
 <section id="about">
   <div class="container">
     <div class="section-head reveal">
@@ -1534,7 +1696,7 @@ footer{padding:38px 0 75px;color:#60738a;font:500 10px var(--mono)}
       <h2>Have an idea worth building?</h2>
       <p>I'm interested in AI products, full-stack systems, automation and ambitious software projects.</p>
       <div class="contact-row">
-        <a class="btn btn-primary" href="mailto:tejaakashmalla@gmail.com">Email me ’</a>
+        <a class="btn btn-primary" href="mailto:tejaakashmalla@gmail.com">Email me </a>
         <a class="btn btn-ghost" href="https://github.com/tejaakashmalla-cmyk" target="_blank" rel="noopener">GitHub -></a>
       </div>
     </div>
@@ -1654,6 +1816,8 @@ footer{padding:38px 0 75px;color:#60738a;font:500 10px var(--mono)}
 </script>
 </body>
 </html>
+
+
 
 
 
