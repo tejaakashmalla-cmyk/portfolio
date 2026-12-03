@@ -1,14 +1,14 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Akash — B.Tech IT engineer building AI-powered products, full-stack applications and practical systems.">
+<meta name="description" content="Akash - B.Tech IT engineer building AI-powered products, full-stack applications and practical systems.">
 <meta name="theme-color" content="#070b14">
-<meta property="og:title" content="Akash — AI • Full Stack • Systems">
+<meta property="og:title" content="Akash - AI - Full Stack - Systems">
 <meta property="og:description" content="B.Tech IT engineer building AI-powered products, full-stack applications and practical systems.">
 <meta property="og:type" content="website">
-<title>Akash — AI • Full Stack • Systems</title>
+<title>Akash - AI - Full Stack - Systems</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -391,7 +391,7 @@ section{padding:108px 0}
   background:rgba(255,255,255,.018);
 }
 .step::after{
-  content:"→";position:absolute;right:-10px;top:50%;transform:translateY(-50%);
+  content:"’";position:absolute;right:-10px;top:50%;transform:translateY(-50%);
   color:#597087;font:700 16px var(--mono);z-index:2;
 }
 .step:last-child::after{display:none}
@@ -528,8 +528,643 @@ footer{padding:38px 0 75px;color:#60738a;font:500 10px var(--mono)}
   .contact{padding:28px 22px}
   .command-trigger{display:none}
 }
+
+/* =========================================================
+   PERSONAL ID CARD
+   ========================================================= */
+
+.console{
+  position:relative;
+  min-height:510px;
+  display:grid;
+  place-items:center;
+  perspective:1400px;
+}
+
+.console::before{
+  content:"";
+  position:absolute;
+  width:82%;
+  height:82%;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(89,214,255,.12),transparent 68%);
+  filter:blur(35px);
+  pointer-events:none;
+}
+
+.id-card-stage{
+  width:min(100%,500px);
+  height:470px;
+  display:grid;
+  place-items:center;
+  perspective:1400px;
+  position:relative;
+}
+
+.id-card{
+  position:relative;
+  width:100%;
+  max-width:470px;
+  height:390px;
+  padding:22px;
+  overflow:hidden;
+  border:1px solid rgba(103,232,249,.28);
+  border-radius:22px;
+  background:
+    linear-gradient(145deg,rgba(19,34,53,.97),rgba(5,12,23,.98));
+  box-shadow:
+    0 30px 80px rgba(0,0,0,.42),
+    0 0 50px rgba(89,214,255,.08),
+    inset 0 1px 0 rgba(255,255,255,.08);
+  transform-style:preserve-3d;
+  transform-origin:center top;
+  will-change:transform;
+  cursor:grab;
+  user-select:none;
+  -webkit-user-select:none;
+}
+
+.id-card:active{
+  cursor:grabbing;
+}
+
+.id-card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(90deg,transparent 49.8%,rgba(103,232,249,.045) 50%,transparent 50.2%),
+    linear-gradient(transparent 49.8%,rgba(103,232,249,.045) 50%,transparent 50.2%);
+  background-size:42px 42px;
+  mask-image:linear-gradient(to bottom,black,transparent 90%);
+  pointer-events:none;
+}
+
+.id-card-header{
+  position:relative;
+  z-index:4;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.id-card-brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:#c9d8e8;
+  font:700 10px var(--mono);
+  letter-spacing:.13em;
+}
+
+.id-card-mark{
+  width:29px;
+  height:29px;
+  display:grid;
+  place-items:center;
+  border-radius:8px;
+  color:#07101c;
+  font:800 14px var(--sans);
+  background:linear-gradient(135deg,#67e8f9,#a78bfa);
+  box-shadow:0 0 20px rgba(103,232,249,.18);
+}
+
+.id-card-status{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  color:#65f4c6;
+  font:700 9px var(--mono);
+  letter-spacing:.1em;
+}
+
+.id-card-status i,
+.id-live i{
+  width:7px;
+  height:7px;
+  display:inline-block;
+  border-radius:50%;
+  background:#65f4c6;
+  box-shadow:0 0 12px rgba(101,244,198,.8);
+}
+
+.id-card-main{
+  position:relative;
+  z-index:3;
+  display:grid;
+  grid-template-columns:150px 1fr;
+  gap:22px;
+  align-items:center;
+  margin-top:24px;
+}
+
+.id-photo-frame{
+  position:relative;
+  width:150px;
+  height:185px;
+  padding:7px;
+  border:1px solid rgba(103,232,249,.35);
+  border-radius:16px;
+  background:rgba(5,14,25,.82);
+  box-shadow:
+    0 0 0 6px rgba(103,232,249,.035),
+    0 0 25px rgba(103,232,249,.08);
+}
+
+.id-photo-frame img{
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+  object-position:center top;
+  border-radius:10px;
+  filter:saturate(.9) contrast(1.04);
+}
+
+.id-photo-glow{
+  position:absolute;
+  inset:-1px;
+  border-radius:17px;
+  border:1px solid rgba(101,244,198,.2);
+  pointer-events:none;
+}
+
+.id-identity{
+  min-width:0;
+}
+
+.id-label{
+  display:block;
+  margin-bottom:8px;
+  color:#637990;
+  font:600 8px var(--mono);
+  letter-spacing:.2em;
+}
+
+.id-identity h3{
+  margin:0;
+  color:#e7f1fb;
+  font:800 clamp(20px,2.3vw,27px) var(--display);
+  letter-spacing:-.04em;
+  white-space:nowrap;
+}
+
+.id-identity strong{
+  display:block;
+  margin-top:7px;
+  color:#67e8f9;
+  font:700 8px var(--mono);
+  letter-spacing:.11em;
+}
+
+.id-divider{
+  height:1px;
+  margin:20px 0 15px;
+  background:linear-gradient(90deg,rgba(103,232,249,.24),transparent);
+}
+
+.id-details{
+  display:grid;
+  gap:9px;
+}
+
+.id-details div{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+}
+
+.id-details span{
+  color:#52677d;
+  font:600 7px var(--mono);
+  letter-spacing:.14em;
+}
+
+.id-details b{
+  color:#a9b9ca;
+  font:700 8px var(--mono);
+  letter-spacing:.08em;
+}
+
+.id-founder{
+  position:relative;
+  z-index:3;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:20px;
+  padding:11px 14px;
+  border:1px solid rgba(103,232,249,.15);
+  border-radius:10px;
+  background:rgba(8,18,30,.72);
+}
+
+.id-founder span{
+  color:#587087;
+  font:600 7px var(--mono);
+  letter-spacing:.16em;
+}
+
+.id-founder b{
+  color:#c3d1df;
+  font:700 8px var(--mono);
+  letter-spacing:.08em;
+}
+
+.id-card-footer{
+  position:absolute;
+  left:22px;
+  right:22px;
+  bottom:17px;
+  z-index:4;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:#50657b;
+  font:600 7px var(--mono);
+  letter-spacing:.12em;
+}
+
+.id-live{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  color:#65f4c6;
+}
+
+.id-card-shine{
+  position:absolute;
+  inset:-100%;
+  z-index:2;
+  pointer-events:none;
+  background:linear-gradient(
+    115deg,
+    transparent 42%,
+    rgba(255,255,255,.055) 48%,
+    rgba(103,232,249,.09) 50%,
+    transparent 57%
+  );
+  transform:translateX(-35%);
+}
+
+/* ID CARD ENTRY */
+.id-card{
+  opacity:0;
+  transform:translate3d(0,-420px,0) rotateX(-22deg) rotateZ(1deg) scale(.88);
+}
+
+.console.reveal.in .id-card{
+  animation:idCardFall 1.45s cubic-bezier(.16,1,.3,1) forwards;
+}
+
+@keyframes idCardFall{
+  0%{
+    opacity:0;
+    transform:translate3d(0,-420px,0) rotateX(-22deg) rotateZ(1deg) scale(.88);
+  }
+  55%{
+    opacity:1;
+    transform:translate3d(0,24px,0) rotateX(7deg) rotateZ(-1deg) scale(1.02);
+  }
+  72%{
+    transform:translate3d(0,-10px,0) rotateX(-3deg) rotateZ(.5deg) scale(1);
+  }
+  86%{
+    transform:translate3d(0,4px,0) rotateX(1deg) rotateZ(0deg) scale(1);
+  }
+  100%{
+    opacity:1;
+    transform:translate3d(0,0,0) rotateX(0deg) rotateZ(0deg) scale(1);
+  }
+}
+
+@media (max-width:760px){
+  .id-card-stage{
+    height:450px;
+  }
+
+  .id-card{
+    max-width:450px;
+  }
+
+  .id-card-main{
+    grid-template-columns:125px 1fr;
+    gap:16px;
+  }
+
+  .id-photo-frame{
+    width:125px;
+    height:160px;
+  }
+
+  .id-founder{
+    margin-top:15px;
+  }
+}
+
+@media (max-width:520px){
+  .id-card-stage{
+    height:430px;
+  }
+
+  .id-card{
+    height:375px;
+    padding:18px;
+  }
+
+  .id-card-main{
+    grid-template-columns:105px 1fr;
+    gap:13px;
+    margin-top:18px;
+  }
+
+  .id-photo-frame{
+    width:105px;
+    height:140px;
+  }
+
+  .id-identity h3{
+    font-size:17px;
+  }
+
+  .id-identity strong{
+    font-size:7px;
+  }
+
+  .id-founder{
+    padding:9px 10px;
+  }
+
+  .id-founder b{
+    font-size:7px;
+  }
+}
+
+@media (prefers-reduced-motion:reduce){
+  .console.reveal.in .id-card{
+    animation:none;
+    opacity:1;
+    transform:none;
+  }
+}
 </style>
-</head>
+<style id="id-card-fall-animation">
+.console.reveal.in .console-card{
+  animation:idCardFall 1.35s cubic-bezier(.16,1,.3,1) both;
+  transform-origin:top center;
+}
+@keyframes idCardFall{
+  0%{
+    opacity:0;
+    transform:translateY(-320px) rotateX(-18deg) rotateZ(2deg) scale(.92);
+    filter:blur(5px);
+  }
+  45%{
+    opacity:1;
+    transform:translateY(35px) rotateX(6deg) rotateZ(-1deg) scale(1.02);
+    filter:blur(0);
+  }
+  68%{
+    transform:translateY(-14px) rotateX(-2deg) rotateZ(.5deg) scale(1);
+  }
+  84%{
+    transform:translateY(5px) rotateX(1deg) rotateZ(0deg) scale(1);
+  }
+  100%{
+    opacity:1;
+    transform:translateY(0) rotateX(0deg) rotateZ(0deg) scale(1);
+    filter:blur(0);
+  }
+}
+</style><style id="premium-id-card">
+.console{
+  perspective:1200px;
+}
+.console-card{
+  width:min(100%,560px)!important;
+  aspect-ratio:1.58/1!important;
+  min-height:0!important;
+  border-radius:22px!important;
+  border:1px solid rgba(103,232,249,.38)!important;
+  background:
+    linear-gradient(135deg,rgba(17,31,49,.97),rgba(5,13,25,.98))!important;
+  box-shadow:
+    0 28px 70px rgba(0,0,0,.42),
+    0 0 0 1px rgba(167,139,250,.08) inset,
+    0 0 45px rgba(103,232,249,.08)!important;
+  overflow:visible!important;
+  padding:0!important;
+}
+.console-card::before{
+  background:
+    linear-gradient(90deg,transparent 49.8%,rgba(103,232,249,.035) 50%,transparent 50.2%),
+    linear-gradient(transparent 49.8%,rgba(103,232,249,.035) 50%,transparent 50.2%)!important;
+  background-size:42px 42px!important;
+  border-radius:22px;
+  overflow:hidden;
+}
+.console-card::after{
+  content:"";
+  position:absolute;
+  inset:8px;
+  border:1px solid rgba(103,232,249,.09);
+  border-radius:16px;
+  pointer-events:none;
+  z-index:8;
+}
+.console-card .console-top{
+  top:18px!important;
+  left:22px!important;
+  right:22px!important;
+}
+.console-card .console-top::before{
+  content:"PERSONAL ID";
+  position:absolute;
+  left:0;
+  top:0;
+  color:#e8f4ff;
+  font:800 10px var(--mono);
+  letter-spacing:.18em;
+  padding-left:30px;
+}
+.console-card .console-top::after{
+  content:"VERIFIED BUILDER";
+  position:absolute;
+  right:0;
+  top:0;
+  color:#67e8f9;
+  font:700 8px var(--mono);
+  letter-spacing:.14em;
+  border:1px solid rgba(103,232,249,.22);
+  border-radius:5px;
+  padding:5px 8px;
+  background:rgba(4,12,22,.72);
+}
+.console-card .live{
+  font-size:0!important;
+}
+.console-card .live i{
+  width:8px!important;
+  height:8px!important;
+  margin-right:5px;
+}
+.console-card .console-label{
+  display:none!important;
+}
+.console-card .rings{
+  position:absolute!important;
+  left:24px!important;
+  top:72px!important;
+  width:180px!important;
+  height:205px!important;
+  inset:auto!important;
+  display:block!important;
+  border:1px solid rgba(103,232,249,.20);
+  border-radius:14px;
+  background:linear-gradient(145deg,rgba(10,23,37,.9),rgba(3,10,19,.85));
+  box-shadow:inset 0 0 25px rgba(103,232,249,.04);
+  overflow:hidden;
+}
+.console-card .ring{
+  display:none!important;
+}
+.console-card .core{
+  position:absolute!important;
+  left:14px!important;
+  top:14px!important;
+  width:150px!important;
+  height:177px!important;
+  border-radius:10px!important;
+  background:rgba(8,16,27,.8)!important;
+  box-shadow:none!important;
+  animation:none!important;
+}
+.console-card .core::before{
+  display:none!important;
+}
+.console-card .profile-core-photo{
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+  border-radius:8px!important;
+  filter:saturate(.92) contrast(1.04) brightness(.98)!important;
+  transform:none!important;
+}
+.console-card .console-readout{
+  position:absolute!important;
+  left:235px!important;
+  right:25px!important;
+  top:78px!important;
+  display:grid!important;
+  grid-template-columns:1fr!important;
+  gap:13px!important;
+  z-index:5;
+}
+.console-card .readout{
+  display:grid!important;
+  grid-template-columns:72px 1fr!important;
+  align-items:center;
+  padding-bottom:8px;
+  border-bottom:1px solid rgba(120,150,180,.13);
+}
+.console-card .readout span{
+  color:#5f7188!important;
+  font:700 7px var(--mono)!important;
+  letter-spacing:.16em!important;
+}
+.console-card .readout b{
+  color:#dceeff!important;
+  font:800 9px var(--mono)!important;
+  letter-spacing:.08em!important;
+  text-align:right;
+}
+.console-card .console-readout::before{
+  content:"IDENTITY";
+  display:block;
+  color:#5f7188;
+  font:700 7px var(--mono);
+  letter-spacing:.2em;
+  margin-bottom:2px;
+}
+.console-card .console-bottom{
+  left:24px!important;
+  right:24px!important;
+  bottom:18px!important;
+  padding-top:12px;
+  border-top:1px solid rgba(120,150,180,.13);
+}
+.console-card .console-bottom::before{
+  content:"M-TEJA-AKASH  /  IT-03";
+  color:#71859c;
+  font:700 7px var(--mono);
+  letter-spacing:.14em;
+}
+.console-card .console-bottom::after{
+  content:"|||| ||| |||||| || ||||| ||||";
+  color:#67e8f9;
+  font:700 8px var(--mono);
+  letter-spacing:2px;
+  position:absolute;
+  right:0;
+  bottom:1px;
+}
+.console-card .live-clock{
+  position:absolute!important;
+  right:0!important;
+  bottom:-2px!important;
+  color:#65f4c6!important;
+  font-size:8px!important;
+  font-weight:800!important;
+}
+.console-card .console-bottom .live-clock::before{
+  content:"ID ACTIVE  •  ";
+  color:#65788e;
+}
+.console-card .console-id-tag{
+  position:absolute;
+  left:50%;
+  top:-34px;
+  transform:translateX(-50%);
+  z-index:30;
+  padding:7px 16px;
+  border:1px solid rgba(103,232,249,.38);
+  border-radius:6px;
+  background:linear-gradient(180deg,rgba(10,23,38,.98),rgba(4,12,21,.98));
+  color:#67e8f9;
+  box-shadow:0 8px 25px rgba(0,0,0,.35),0 0 20px rgba(103,232,249,.08);
+  font:800 9px var(--mono);
+  letter-spacing:.18em;
+  white-space:nowrap;
+}
+.console-card .console-id-tag::after{
+  content:"";
+  position:absolute;
+  width:1px;
+  height:12px;
+  background:rgba(103,232,249,.45);
+  left:50%;
+  top:100%;
+}
+@media(max-width:760px){
+  .console-card{
+    aspect-ratio:auto!important;
+    min-height:390px!important;
+  }
+  .console-card .rings{
+    left:18px!important;
+    width:135px!important;
+    height:170px!important;
+  }
+  .console-card .core{
+    width:111px!important;
+    height:142px!important;
+  }
+  .console-card .console-readout{
+    left:170px!important;
+    top:72px!important;
+  }
+}
+</style><style>.console-card{overflow:visible !important;}</style></head>
 
 <body>
 <nav class="nav-wrap">
@@ -544,7 +1179,7 @@ footer{padding:38px 0 75px;color:#60738a;font:500 10px var(--mono)}
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </div>
-    <a class="nav-cta" href="https://github.com/tejaakashmalla-cmyk" target="_blank" rel="noopener">GITHUB ↗</a>
+    <a class="nav-cta" href="https://github.com/tejaakashmalla-cmyk" target="_blank" rel="noopener">GITHUB -></a>
   </div>
 </nav>
 
@@ -553,56 +1188,88 @@ footer{padding:38px 0 75px;color:#60738a;font:500 10px var(--mono)}
 <header class="hero">
   <div class="container hero-grid">
     <div class="hero-copy reveal">
-      <div class="kicker">B.TECH IT · AI · FULL STACK · SYSTEMS</div>
+      <div class="kicker">B.TECH IT - AI - FULL STACK - SYSTEMS</div>
       <h1>
         <span class="soft">AK</span><span class="accent">ASH</span><br>
         <span class="soft">BUILDS.</span>
       </h1>
       <p class="hero-sub">Turning ambitious ideas into software that actually has somewhere to run.</p>
-      <p class="hero-note">I build across <strong>AI, frontend, backend, databases and cloud</strong> — usually starting with an idea and ending with a working system.</p>
+      <p class="hero-note">I build across <strong>AI, frontend, backend, databases and cloud</strong> - usually starting with an idea and ending with a working system.</p>
 
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#work">Explore my work →</a>
+        <a class="btn btn-primary" href="#work">Explore my work</a>
       </div>
 
       <div class="hero-meta">
         <div class="metric"><b>AI + RAG</b><span>Intelligent applications</span></div>
         <div class="metric"><b>FULL STACK</b><span>Product engineering</span></div>
-        <div class="metric"><b>SYSTEMS</b><span>APIs · Cloud · Realtime</span></div>
+        <div class="metric"><b>SYSTEMS</b><span>APIs - Cloud - Realtime</span></div>
       </div>
     </div>
 
     <div class="console reveal">
-      <div class="console-card">
-        <div class="console-top">
-          <div class="live"><i></i> SYSTEM ONLINE</div>
-          <div class="console-label">AKASH / CORE 02.6</div>
+  <div class="id-card-stage">
+    <div class="id-card" id="profileIdCard">
+
+      <div class="id-card-header">
+        <div class="id-card-brand">
+          <span class="id-card-mark">A</span>
+          <span>PERSONAL ID</span>
+        </div>
+        <div class="id-card-status">
+          <i></i> ACTIVE
+        </div>
+      </div>
+
+      <div class="id-card-main">
+
+        <div class="id-photo-frame">
+          <div class="id-photo-glow"></div>
+          <img src="assets/akash-profile.png" alt="M. Teja Akash">
         </div>
 
-        <div class="scan-line"></div>
+        <div class="id-identity">
+          <span class="id-label">IDENTITY</span>
+          <h3>M. TEJA AKASH</h3>
+          <strong>AI / FULL STACK ENGINEER</strong>
 
-        <div class="rings">
-          <div class="ring r1"></div>
-          <div class="ring r2"></div>
-          <div class="ring r3"></div>
-          <div class="core">
-            <img class="profile-core-photo" src="assets/akash-profile.png" alt="M. Teja Akash">
+          <div class="id-divider"></div>
+
+          <div class="id-details">
+            <div>
+              <span>ROLE</span>
+              <b>BUILDER</b>
+            </div>
+            <div>
+              <span>FOCUS</span>
+              <b>AI + WEB</b>
+            </div>
+            <div>
+              <span>STATUS</span>
+              <b>BUILDING</b>
+            </div>
           </div>
         </div>
 
-        <div class="console-readout">
-          <div class="readout"><span>MODE</span><b>BUILD</b></div>
-          <div class="readout"><span>FOCUS</span><b>AI + WEB</b></div>
-          <div class="readout"><span>STATE</span><b>EXPLORING</b></div>
-        </div>
-
-        <div class="console-bottom">
-          <div class="console-label">M.TEJA AKASH / LIVE CORE</div>
-          <div class="live-clock" id="liveClock" aria-live="polite">--:--:-- IST</div>
-        </div>
       </div>
+
+      <div class="id-founder">
+        <span>FOUNDER</span>
+        <b>BTECH 360 · SK BUILDS</b>
+      </div>
+
+      <div class="id-card-footer">
+        <span>IT / 03</span>
+        <span>M-T-A // 360</span>
+        <span class="id-live"><i></i><span id="liveClock">--:--:-- IST</span></span>
+      </div>
+
+      <div class="id-card-shine"></div>
+
     </div>
   </div>
+</div>
+</div>
 </header>
 
 <div class="ticker" aria-label="Technology ticker">
@@ -689,7 +1356,7 @@ footer{padding:38px 0 75px;color:#60738a;font:500 10px var(--mono)}
         <h3>FlowLens</h3>
         <div class="type">Software architecture intelligence</div>
         <p>Analyzes codebases and GitHub repositories to surface technologies, dependencies, APIs and architecture through an interactive system view.</p>
-        <div class="project-footer"><div class="tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">GitHub API</span></div><a class="project-arrow" href="https://github.com/tejaakashmalla-cmyk" target="_blank" rel="noopener">↗</a></div>
+        <div class="project-footer"><div class="tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">GitHub API</span></div><a class="project-arrow" href="https://github.com/tejaakashmalla-cmyk" target="_blank" rel="noopener">-></a></div>
       </article>
 
       <article class="project reveal" data-repo="https://github.com/tejaakashmalla-cmyk/Right-One" tabindex="0" role="link" aria-label="Open Right-One repository on GitHub">
@@ -697,7 +1364,7 @@ footer{padding:38px 0 75px;color:#60738a;font:500 10px var(--mono)}
         <h3>Right-One</h3>
         <div class="type">Product price intelligence</div>
         <p>Searches and compares product options across stores to help surface better purchasing choices.</p>
-        <div class="project-footer"><div class="tags"><span class="tag">Flutter</span><span class="tag">Search</span><span class="tag">Comparison</span></div><a class="project-arrow" href="https://github.com/tejaakashmalla-cmyk" target="_blank" rel="noopener">↗</a></div>
+        <div class="project-footer"><div class="tags"><span class="tag">Flutter</span><span class="tag">Search</span><span class="tag">Comparison</span></div><a class="project-arrow" href="https://github.com/tejaakashmalla-cmyk" target="_blank" rel="noopener">-></a></div>
       </article>
 
       <article class="project reveal" data-repo="https://github.com/tejaakashmalla-cmyk/job-hunter-app" tabindex="0" role="link" aria-label="Open Job Hunter repository on GitHub">
@@ -705,7 +1372,7 @@ footer{padding:38px 0 75px;color:#60738a;font:500 10px var(--mono)}
         <h3>Job Hunter</h3>
         <div class="type">Job discovery application</div>
         <p>A job discovery application focused on helping users explore relevant opportunities through search and filtering workflows.</p>
-        <div class="project-footer"><div class="tags"><span class="tag">JavaScript</span><span class="tag">Search</span><span class="tag">Web App</span></div><a class="project-arrow" href="https://github.com/tejaakashmalla-cmyk/job-hunter-app" target="_blank" rel="noopener">↗</a></div>
+        <div class="project-footer"><div class="tags"><span class="tag">JavaScript</span><span class="tag">Search</span><span class="tag">Web App</span></div><a class="project-arrow" href="https://github.com/tejaakashmalla-cmyk/job-hunter-app" target="_blank" rel="noopener">-></a></div>
       </article>
 
       <article class="project reveal" data-repo="https://github.com/tejaakashmalla-cmyk/jarvis-ai" tabindex="0" role="link" aria-label="Open JARVIS AI repository on GitHub">
@@ -713,7 +1380,7 @@ footer{padding:38px 0 75px;color:#60738a;font:500 10px var(--mono)}
         <h3>JARVIS AI</h3>
         <div class="type">AI assistant experiment</div>
         <p>An experimental AI assistant system exploring intelligent interaction, automation and assistant-style workflows.</p>
-        <div class="project-footer"><div class="tags"><span class="tag">Python</span><span class="tag">AI</span><span class="tag">Automation</span></div><a class="project-arrow" href="https://github.com/tejaakashmalla-cmyk/jarvis-ai" target="_blank" rel="noopener">↗</a></div>
+        <div class="project-footer"><div class="tags"><span class="tag">Python</span><span class="tag">AI</span><span class="tag">Automation</span></div><a class="project-arrow" href="https://github.com/tejaakashmalla-cmyk/jarvis-ai" target="_blank" rel="noopener">-></a></div>
       </article>
 
       <article class="project reveal" data-repo="https://github.com/tejaakashmalla-cmyk/certificate-generator" tabindex="0" role="link" aria-label="Open Certificate Generator repository on GitHub">
@@ -721,7 +1388,7 @@ footer{padding:38px 0 75px;color:#60738a;font:500 10px var(--mono)}
         <h3>Certificate Generator</h3>
         <div class="type">Document automation tool</div>
         <p>A utility for generating certificates through a streamlined template, generation and export workflow.</p>
-        <div class="project-footer"><div class="tags"><span class="tag">JavaScript</span><span class="tag">Templates</span><span class="tag">Automation</span></div><a class="project-arrow" href="https://github.com/tejaakashmalla-cmyk/certificate-generator" target="_blank" rel="noopener">↗</a></div>
+        <div class="project-footer"><div class="tags"><span class="tag">JavaScript</span><span class="tag">Templates</span><span class="tag">Automation</span></div><a class="project-arrow" href="https://github.com/tejaakashmalla-cmyk/certificate-generator" target="_blank" rel="noopener">-></a></div>
       </article>
 
       <article class="project reveal" data-repo="https://github.com/tejaakashmalla-cmyk/wakevoice" tabindex="0" role="link" aria-label="Open WakeVoice repository on GitHub">
@@ -729,13 +1396,13 @@ footer{padding:38px 0 75px;color:#60738a;font:500 10px var(--mono)}
         <h3>WakeVoice</h3>
         <div class="type">AI-powered smart alarm</div>
         <p>Smart alarm that wakes you up with personalized voice messages in English and Telugu, built with Flutter, FastAPI and AI voice technology.</p>
-        <div class="project-footer"><div class="tags"><span class="tag">Flutter</span><span class="tag">FastAPI</span><span class="tag">AI Voice</span></div><a class="project-arrow" href="https://github.com/tejaakashmalla-cmyk/wakevoice" target="_blank" rel="noopener">↗</a></div>
+        <div class="project-footer"><div class="tags"><span class="tag">Flutter</span><span class="tag">FastAPI</span><span class="tag">AI Voice</span></div><a class="project-arrow" href="https://github.com/tejaakashmalla-cmyk/wakevoice" target="_blank" rel="noopener">-></a></div>
       </article>
     </div>
 
     <div class="all-repos reveal">
       <a class="btn btn-ghost" href="https://github.com/tejaakashmalla-cmyk?tab=repositories" target="_blank" rel="noopener">
-        View all repositories ↗
+        View all repositories ->
       </a>
     </div>
   </div>
@@ -853,8 +1520,8 @@ footer{padding:38px 0 75px;color:#60738a;font:500 10px var(--mono)}
       <div class="reveal">
         <p class="about-copy">I am a B.Tech IT engineer at MVGR College of Engineering who enjoys moving between product ideas and the systems that make them work.</p>
         <p class="about-copy">I started with web development and gradually expanded into backend services, AI applications, realtime systems, mobile development and cloud deployment.</p>
-        <p class="about-copy">My favourite projects are the ones where the first version is only the beginning — build it, test it, break it, figure out why, then build the better version.</p>
-        <div class="quote">“The interesting part is rarely writing the code. It is deciding what the code should be allowed to do.”</div>
+        <p class="about-copy">My favourite projects are the ones where the first version is only the beginning - build it, test it, break it, figure out why, then build the better version.</p>
+        <div class="quote">"The interesting part is rarely writing the code. It is deciding what the code should be allowed to do."</div>
       </div>
     </div>
   </div>
@@ -867,8 +1534,8 @@ footer{padding:38px 0 75px;color:#60738a;font:500 10px var(--mono)}
       <h2>Have an idea worth building?</h2>
       <p>I'm interested in AI products, full-stack systems, automation and ambitious software projects.</p>
       <div class="contact-row">
-        <a class="btn btn-primary" href="mailto:tejaakashmalla@gmail.com">Email me →</a>
-        <a class="btn btn-ghost" href="https://github.com/tejaakashmalla-cmyk" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn btn-primary" href="mailto:tejaakashmalla@gmail.com">Email me ’</a>
+        <a class="btn btn-ghost" href="https://github.com/tejaakashmalla-cmyk" target="_blank" rel="noopener">GitHub -></a>
       </div>
     </div>
   </div>
@@ -879,7 +1546,7 @@ footer{padding:38px 0 75px;color:#60738a;font:500 10px var(--mono)}
 <footer>
   <div class="container">
     <div class="footer-row">
-      <span>AKASH / AI • FULL STACK • SYSTEMS</span>
+      <span>AKASH / AI - FULL STACK - SYSTEMS</span>
       <span id="year"></span>
     </div>
   </div>
@@ -889,7 +1556,7 @@ footer{padding:38px 0 75px;color:#60738a;font:500 10px var(--mono)}
 
 <div class="palette" id="palette" aria-hidden="true">
   <div class="palette-box" role="dialog" aria-modal="true" aria-label="Quick navigation">
-    <input class="palette-search" id="paletteSearch" placeholder="Type a section or command…" autocomplete="off">
+    <input class="palette-search" id="paletteSearch" placeholder="Type a section or command..." autocomplete="off">
     <div class="palette-actions">
       <button data-target="#top">Go to top</button>
       <button data-target="#work">Jump to projects</button>
@@ -897,7 +1564,7 @@ footer{padding:38px 0 75px;color:#60738a;font:500 10px var(--mono)}
       <button data-target="#about">Read about me</button>
       <button data-target="#contact">Open contact</button>
     </div>
-    <div class="palette-hint">ESC to close · / to open</div>
+    <div class="palette-hint">ESC to close - / to open</div>
   </div>
 </div>
 
@@ -987,3 +1654,12 @@ footer{padding:38px 0 75px;color:#60738a;font:500 10px var(--mono)}
 </script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
